@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="陈芷蕴的角色原画、游戏概念设计与动画作品集。Character design, game art and animation by Zhiyun Chen.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#161713">
+<title>陈芷蕴 · Zhiyun Chen | 角色原画与概念设计</title>
+<link rel="icon" href="star.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#home"><img src="star.svg" width="32" height="38" alt="">Zhiyun Chen</a>
+  <nav><a href="#works" data-t="作品|Work">作品</a><a href="#about" data-t="关于我|About">关于我</a><a href="#contact" data-t="联系|Contact">联系</a><button id="lang">EN</button></nav>
+</header>
+<main id="home">
+  <section id="hero">
+    <img id="scene" src="art/h0.webp" alt="Ales" fetchpriority="high">
+    <div class="caption" aria-live="polite">
+      <small id="tag"></small>
+      <h1 id="headline">Alice</h1>
+      <div id="subtitle">The Dream of Ales</div>
+      <a class="view" id="open" href="#project-0" data-t="查看项目|Explore project">查看项目</a>
+    </div>
+    <div id="slides" role="group"></div>
+  </section>
+  <section id="works">
+    <div class="row"><h2 data-t="作品集|Selected work">作品集</h2><div id="filters" role="group"></div></div>
+    <div id="gallery"></div>
+  </section>
+  <section id="about">
+    <img src="art/h1.webp" alt="Marianna" loading="lazy">
+    <div><small data-t="关于我|About">关于我</small><h2 data-t="陈芷蕴|Zhiyun Chen">陈芷蕴</h2>
+      <p id="bio"></p>
+      <div id="contact"><small data-t="项目合作与联系|Get in touch">项目合作与联系</small><a href="mailto:zhiyun_chen@icloud.com">zhiyun_chen@icloud.com</a></div>
+    </div>
+  </section>
+</main>
+<article hidden id="project"></article>
+<footer><span>© Zhiyun Chen</span><button id="top" data-t="返回顶部|Back to top">返回顶部</button></footer>
+<dialog id="viewer">
+  <div id="canvas"><img id="large" alt=""></div>
+  <div class="controls"><button id="prev" data-t="上一张|Previous"></button><span id="count" aria-live="polite"></span><button id="next" data-t="下一张|Next"></button><button id="zoom"></button><button id="close" data-t="关闭|Close"></button></div>
+</dialog>
+<noscript>请开启 JavaScript 查看作品集。 Please enable JavaScript to view the gallery.</noscript>
+<script src="pages.js"></script><script src="portfolio.js"></script><script src="app.js"></script>
+</body></html>
