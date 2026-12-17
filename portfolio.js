@@ -16,8 +16,7 @@ const projects = [
     ['用一套金色纹样串起沙漠地图、卡牌和标记物。从规则流程到桌面摆放，图板展示了不同类型的信息如何在一局游戏中相互对应。','A family of gold motifs ties together a desert map, playing cards and tokens. The boards trace the game from its turn structure to the arrangement of pieces on the table.']],
   ['Wag Pet App', [4], ['应用界面设计','Interface design'],
     ['从养宠人的日常需求出发，先梳理使用路径，再用线框图确定信息层级。紫色界面、明亮的黄色按钮和宠物插画贯穿各个页面。','I mapped out everyday tasks for pet owners, then used wireframes to organise each screen. A violet palette, yellow controls and small pet illustrations carry through the interface.']],
-  ['I Love You So', [3], ['分镜与剪辑','Storyboarding & editing'],
-    ['一封信串起相处与告别的片段。灰阶分镜里，镜头从人物的近景切到手里的纸张，再拉远到空旷的房间。','A letter connects moments of closeness and parting. The greyscale boards cut from faces to the paper held in a pair of hands, then pull back to reveal the room.']],
+  null, // Keep the existing project URLs stable.
   ['Mushroom', [3,4], ['角色绑定与动画','Character rigging & animation'],
     ['一只蘑菇从锅里探出头。为了让简单的造型也能传达情绪，我从分镜出发，搭建骨骼与控制器，调整表情形变，再把动作放回小屋的灯光里。','A small mushroom peeks out of a cauldron. I worked from storyboards through joint placement, controls and facial blend shapes to see how much expression this simple silhouette could carry.']],
   ['A Brief Escape', [3], ['绿幕拍摄与合成','Green screen & compositing'],
@@ -47,4 +46,4 @@ const projects = [
   ['Fairy Tailor', [1,2,4], ['游戏美术与制作流程','Game art direction'],
     ['在这款两人合作开发的单人跑酷游戏中，我主导美术制作流程，设计童话修复师、甜点女巫和道具，参与建模与材质制作。角色以手绘稿为基础，借助 AI 细化，展示模型由 Meshy 生成后手动调整。可玩版本使用默认角色。','I led the art pipeline for this two-person team’s single-player runner. I designed the fairy-tale restorer, dessert witch and props, and worked on models and materials. The characters began as hand drawings with AI-assisted refinement. The showcase model was generated in Meshy and adjusted by hand. The playable build uses the default character.']]
 ];
-const order = [0,1,20,3,15,19,2,9,4,17,7,11,6,8,16,10,12,5,18,14,13];
+const order = [0,1,20,3,15,19,2,9,4,17,7,11,8,16,10,12,5,18,14,13];

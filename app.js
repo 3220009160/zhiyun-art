@@ -9,8 +9,8 @@ const featured = [['Alice','The Dream of Ales'], ['Marianna',''], ['Cave Village
 let slide = 0, filter = 0, active = -1, frame = 0, touch;
 const slug = id => '#project-' + id;
 const bio = [
-  '我是陈芷蕴，专注于角色原画和游戏概念设计。我习惯从角色的动作开始画。弓手拉弦时，披风会不会挡住手臂？玩家从背后看，还能认出她吗？我会把这些问题带进草图、转面图和引擎里的镜头，一步步调整服装与道具。',
-  'I’m Zhiyun Chen, a character and game concept artist. I start with movement. When an archer draws her bow, does the cloak catch her arm? Can the player recognise her from behind? I test these questions in sketches, turnarounds and in-engine shots as I refine costumes and props.'
+  "独立自主，细致有耐心。习惯结合角色经历与动作推敲服装和道具，用三维场景验证造型。多次担任小组组长，善于倾听意见、协调分工。曾在两人团队中主导游戏《Fairy Tailor》的美术制作流程。",
+  "I work independently and pay close attention to detail. I design costumes and props around each character’s story and movements, then test them in 3D. I’ve led several teams, coordinated tasks and acted on feedback. In a team of two, I led art production for Fairy Tailor."
 ];
 function chooseSlide(i) {
   slide = i;
