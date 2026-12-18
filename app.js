@@ -5,7 +5,8 @@ const t = pair => pair[en() ? 1 : 0];
 const tr = (zh,eng) => t([zh,eng]);
 const pad = n => String(n).padStart(2,'0');
 const [viewer,canvas,large] = ['viewer','canvas','large'].map($);
-const featured = [['Alice','The Dream of Ales'], ['Marianna',''], ['Cave Village','Tanza'], ['Oriental Secret Room','']];
+const featuredIds = [0,1,10,3];
+const featured = [['Alice','The Dream of Ales'], ['Marianna',''], ['Cold War',''], ['Oriental Secret Room','']];
 let slide = 0, filter = 0, active = -1, frame = 0, touch;
 const slug = id => '#project-' + id;
 const bio = [
@@ -16,24 +17,31 @@ function chooseSlide(i) {
   slide = i;
   const [title,sub] = featured[i];
   $('hero').dataset.slide = i;
-  $('scene').src = 'art/h'+i+'.webp';
-  $('scene').alt = projects[i][0];
+  $('scene').src = 'art/h'+featuredIds[i]+'.webp';
+  $('scene').alt = projects[featuredIds[i]][0];
   $('headline').textContent = title;
   $('headline').classList.toggle('long', i !== 0);
-  $('tag').textContent = t(projects[i][2]);
+  $('tag').textContent = t(projects[featuredIds[i]][2]);
   $('subtitle').textContent = sub;
-  $('open').href = slug(i);
+  $('open').href = slug(featuredIds[i]);
   Array.from($('slides').children).forEach((button,j) => {
     button.setAttribute('aria-pressed',i === j);
     button.classList.toggle('active',i === j);
   });
+}
+const projectTitle=id=>id===17?tr('本科练习','Undergraduate Studies'):projects[id][0];
+const wideProjects=new Set([0,10,2,4,17,11,5,14,13,20,12]);
+function rigMedia(n) {
+  const clips={301:[1],304:[2],320:[3],321:[4,5]}[n];
+  if(!clips)return '';
+  return '<div class="clips">'+clips.map(i=>`<video controls playsinline preload="none" poster="art/rig-${i}.jpg" aria-label="${tr('绑定演示','Rigging demo')} ${i}" src="art/rig-${i}.mp4"></video>`).join('')+'</div>';
 }
 function covers() {
   $('gallery').innerHTML = order.filter(id => !filter || projects[id][1].includes(filter)).map(id => {
     const [name,,kind] = projects[id];
     const image = id === 12 ? '105.jpg' : 'c'+id+'.webp';
     return `<a class="tile" href="${slug(id)}"><div class="cover"><img loading="lazy" decoding="async" src="art/${image}" alt=""></div>
-       <h3>${name}</h3><span>${t(kind)}</span></a>`;
+       <h3>${projectTitle(id)}</h3><span>${t(kind)}${projects[id][4] ? ' · '+t(projects[id][4]) : ''}</span></a>`;
   }).join('');
   Array.from($('filters').children).forEach((button,j) => {
     button.setAttribute('aria-pressed',filter === j);
@@ -57,8 +65,8 @@ function language() {
   }));
   $('slides').replaceChildren(...featured.map((_,i) => {
     const btn = document.createElement('button');
-    btn.setAttribute('aria-label',projects[i][0]);
-    btn.style.backgroundImage = 'url(art/h'+i+'.webp)';
+    btn.setAttribute('aria-label',projects[featuredIds[i]][0]);
+    btn.style.backgroundImage = 'url(art/h'+featuredIds[i]+'.webp)';
     btn.onclick = () => chooseSlide(i);
     return btn;
   }));
@@ -66,20 +74,24 @@ function language() {
   covers();
 }
 function showProject(id) {
-  const [title,,kind,description] = projects[id];
+  const title=projectTitle(id);
+  const [,,kind,description,collab,role] = projects[id];
   const next = order[(order.indexOf(id)+1)%order.length];
   const back = '<a href="#works" class="back">'+tr('全部作品','All projects')+'</a>';
   const demo = id === 20 ? `<a class="demo" target="_blank" rel="noopener noreferrer" href="https://youtu.be/eK8QPoJ-RuA">${tr('观看游戏演示','Watch gameplay')} · YouTube</a>` : '';
+  const pdfFile = {12:'facial-rigging',11:'learning-you-leaving-you',13:'cinematography-ii',14:'cinematography-i'}[id];
+  const documentLink = pdfFile ? `<a class="demo" href="documents/${pdfFile}.pdf" target="_blank" rel="noopener">${tr('打开完整 PDF','Open full PDF')} · ${pages[id].length}${tr(' 页',' pages')}</a>` : '';
   const photos = pages[id].map((n,j) => {
     const [width,height] = sizes[n];
     const label = title + tr(' · 图板 ',' · Sheet ') + (j+1);
-    return `<button class="sheet" style="width:min(100%,${width}px,${(width*95/height).toFixed(2)}svh);aspect-ratio:${width}/${height}" aria-label="${tr('放大','Enlarge ')}${label}" data-frame="${j}">
-      <img src="art/${n}.jpg" width="${width}" height="${height}" alt="${label}" ${j ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"'}></button>`;
+    const sheetWidth = wideProjects.has(id) ? '100%' : `min(100%,${width}px,${(width*95/height).toFixed(2)}svh)`;
+    return `<button class="sheet${height>width?' portrait':''}"  style="width:${sheetWidth};aspect-ratio:${width}/${height}" aria-label="${tr('放大','Enlarge ')}${label}" data-frame="${j}">
+      <img src="art/${n}.jpg?v=read1" width="${width}" height="${height}" alt="${label}" ${j ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"'}></button>${rigMedia(n)}`;
   }).join('');
   $('project').innerHTML = `<div class="row">${back}<small>${t(kind)}</small></div>
-    <h1 tabindex="-1">${title}</h1><div class="intro"><p>${t(description)}</p>${demo}</div>
+    <h1 tabindex="-1">${title}</h1><div class="intro"><p>${t(description)}</p>${role ? `<section class="contribution"><h2>${tr('我的职责','My contribution')}<span>${t(collab)}</span></h2><p>${t(role)}</p></section>` : ''}${demo}${documentLink}</div>
     <div class="sheets">${photos}</div>
-    <div class="more">${back}<a href="${slug(next)}">${tr('下一项','Next')} &nbsp;·&nbsp; ${projects[next][0]}</a></div>`;
+    <div class="more">${back}<a href="${slug(next)}">${tr('下一项','Next')} &nbsp;·&nbsp; ${projectTitle(next)}</a></div>`;
   $('project').querySelectorAll('.sheet img').forEach(img=>{
     const markReady = () => img.parentElement?.classList.add('loaded');
     if(img.complete && img.naturalWidth) markReady();
@@ -93,11 +105,13 @@ history.scrollRestoration = 'manual';
 function route(restore,keepLanguagePosition=false) {
   if (viewer.open) viewer.close();
   const id = Number(location.hash.match(/^#project-(\d+)$/)?.[1]);
-  active = order.includes(id) ? id : -1;
+  active = id===18 ? 17 : order.includes(id) ? id : -1;
+  $('project').classList.toggle('reading',wideProjects.has(active));
+  $('project').dataset.project=active;
   $('home').hidden = active !== -1;
   $('project').hidden = active === -1;
   if (active !== -1) {
-    document.title = projects[active][0] + ' | Zhiyun Chen';
+    document.title = projectTitle(active) + ' | Zhiyun Chen';
     showProject(active);
     if (!keepLanguagePosition) document.querySelector('#project h1').focus({preventScroll:true});
   } else {
@@ -142,7 +156,7 @@ function zoom(big,point) {
   const y = point ? point.clientY / canvas.clientHeight : .5;
   const fit = Math.min(rect.width / large.naturalWidth,rect.height / large.naturalHeight);
   const imageX = .5 + (x-.5)*rect.width/(large.naturalWidth*fit);
-  const imageY = .5 + (y-.5)*rect.height/(large.naturalHeight*fit);
+  const imageY = large.classList.contains("reading-fit") ? (canvas.scrollTop+y*canvas.clientHeight)/rect.height : .5 + (y-.5)*rect.height/(large.naturalHeight*fit);
   large.classList.toggle('big',big);
   $('zoom').textContent = big ? tr('适应屏幕','Fit') : tr('放大','Zoom');
   canvas.scrollTo(big ? large.offsetWidth*imageX - canvas.clientWidth*x : 0,big ? large.offsetHeight*imageY - canvas.clientHeight*y : 0);
@@ -150,8 +164,11 @@ function zoom(big,point) {
 function showImage(index) {
   const group = pages[active];
   frame = (index + group.length) % group.length;
-  large.src = 'art/'+group[frame]+'.jpg';
-  large.alt = projects[active][0]+' · '+(frame+1);
+  const [w,h]=sizes[group[frame]];
+  large.classList.toggle('reading-fit',wideProjects.has(active) && h>w);
+  large.width=w; large.height=h;
+  large.src = 'art/'+group[frame]+'.jpg?v=read1';
+  large.alt = projectTitle(active)+' · '+(frame+1);
   $('count').textContent = pad(frame+1)+' / '+pad(group.length);
   $('prev').hidden = $('next').hidden = group.length === 1;
   if (!viewer.open) viewer.showModal();
